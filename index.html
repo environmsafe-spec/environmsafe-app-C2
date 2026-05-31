@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1A2744">
+    <meta name="description" content="EnvironmSafe - Enterprise Procurement System">
+    <title>EnvironmSafe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --gold: #E8A317; --navy: #1A2744; --dark: #0f1419; --gray: #2a3f5f; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--dark); color: #fff; height: 100vh; overflow: hidden; }
+        .container { display: flex; flex-direction: column; height: 100vh; }
+        .header { background: linear-gradient(135deg, var(--navy) 0%, #141f35 100%); padding: 12px 16px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; justify-content: space-between; }
+        .logo-icon { width: 40px; height: 40px; background: var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--navy); font-size: 20px; }
+        .header-title { font-size: 16px; font-weight: bold; color: var(--gold); margin-left: 10px; }
+        .content { flex: 1; overflow-y: auto; padding: 16px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .kpi-card { background: var(--gray); border: 1px solid var(--gold); border-radius: 8px; padding: 16px; text-align: center; }
+        .kpi-number { font-size: 28px; font-weight: bold; color: var(--gold); }
+        .kpi-label { font-size: 12px; color: #aaa; margin-top: 4px; }
+        .workflow { background: var(--gray); border: 1px solid var(--gold); border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+        .workflow-title { color: var(--gold); font-weight: bold; margin-bottom: 12px; }
+        .workflow-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .step { background: var(--navy); border: 1px solid var(--gold); border-radius: 6px; padding: 10px; font-size: 11px; text-align: center; cursor: pointer; }
+        .step:hover { background: var(--gold); color: var(--navy); }
+        button { background: var(--gold); color: var(--navy); border: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 14px; margin-bottom: 12px; }
+        .list-item { background: var(--gray); border-left: 3px solid var(--gold); padding: 12px; margin-bottom: 8px; border-radius: 4px; font-size: 13px; }
+        .list-title { color: var(--gold); font-weight: bold; }
+        .list-subtitle { color: #aaa; font-size: 11px; margin-top: 4px; }
+        .footer { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px; background: var(--navy); border-top: 2px solid var(--gold); }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; font-size: 10px; background: transparent; color: #aaa; border: none; cursor: pointer; border-top: 2px solid transparent; }
+        .nav-btn.active { color: var(--gold); border-top-color: var(--gold); }
+        .nav-icon { font-size: 18px; margin-bottom: 2px; }
+        input, select { width: 100%; padding: 10px; background: var(--navy); border: 1px solid var(--gold); border-radius: 6px; color: #fff; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; align-items: center;">
+                <div class="logo-icon">ES</div>
+                <div class="header-title">EnvironmSafe</div>
+            </div>
+            <div style="font-size: 12px; color: #aaa;" id="time"></div>
+        </div>
+
+        <div class="content">
+            <div id="dashboard" class="section active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-number" id="kpi-proc">0</div>
+                        <div class="kpi-label">Procurements</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-number" id="kpi-inv">0</div>
+                        <div class="kpi-label">Invoices</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-number">40+</div>
+                        <div class="kpi-label">Customers</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-number">6</div>
+                        <div class="kpi-label">Suppliers</div>
+                    </div>
+                </div>
+
+                <div class="workflow">
+                    <div class="workflow-title">📊 Procurement Workflow</div>
+                    <div class="workflow-steps">
+                        <div class="step">1️⃣ Quotation IN</div>
+                        <div class="step">2️⃣ RFQ OUT</div>
+                        <div class="step">3️⃣ Quote OUT</div>
+                        <div class="step">4️⃣ PO IN</div>
+                        <div class="step">5️⃣ PO OUT</div>
+                        <div class="step">6️⃣ Payment</div>
+                        <div class="step">7️⃣ Shipment</div>
+                        <div class="step">8️⃣ Invoice</div>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-title">✅ System Ready</div>
+                    <div class="list-subtitle">Database: 40 customers + 6 suppliers loaded<br>Features: Complete procurement workflow<br>Status: Ready to use</div>
+                </div>
+            </div>
+
+            <div id="procurements" class="section">
+                <button onclick="alert('Procurements section - Create new procurement here')">+ New Procurement</button>
+                <div class="list-item">
+                    <div class="list-title">Procurement Management</div>
+                    <div class="list-subtitle">• Track quotations from customers<br>• Send RFQ to suppliers<br>• Manage PO (Purchase Orders)<br>• Track payments<br>• Monitor shipments<br>• Generate invoices</div>
+                </div>
+            </div>
+
+            <div id="customers" class="section">
+                <button onclick="alert('Add new customer or supplier')">+ Add Contact</button>
+                <div class="list-item">
+                    <div class="list-title">👥 Customers (40+)</div>
+                    <div class="list-subtitle">GO GREEN • UNHCR • YCSR • Aden Mall • YE PHARMA • Mercy Corps • YCGSI • SOHAM FOR ENGINEERING • Seera Cement • Aden Refinery • UNITY CEMENT • and 29+ more...</div>
+                </div>
+                <div class="list-item" style="margin-top: 12px;">
+                    <div class="list-title">🏭 Suppliers (6)</div>
+                    <div class="list-subtitle">SOHAM • Z.M.D. RADIATORS • Guangzhou Lanxin • Bahaj Shopping • Ibn Al-Alimi • Ibn Al Shami</div>
+                </div>
+            </div>
+
+            <div id="finance" class="section">
+                <div class="list-item">
+                    <div class="list-title">💰 Financial Tracking</div>
+                    <div class="list-subtitle">Revenue: Track invoices OUT to customers<br>Expenses: Track invoices IN from suppliers<br>Payments: Advance, partial, complete<br>Banks: Tadhamon, Al Quataibi, Al Kuraimi</div>
+                </div>
+                <div class="list-item" style="margin-top: 12px;">
+                    <div class="list-title">📈 Key Metrics</div>
+                    <div class="list-subtitle">Net Margin • Receivable Balance • Payable Balance • Cash Flow • Expense Summary</div>
+                </div>
+            </div>
+
+            <div id="settings" class="section">
+                <div class="list-item">
+                    <div class="list-title">ℹ️ Company Information</div>
+                    <div class="list-subtitle">EnvironmSafe for Engineering, Trading, and Services Ltd.<br><br>📍 Aden<br>✉️ support@environmsafe.com<br>📞 783402932<br>🌐 EnvironmSafe.com<br><br>Banks: Tadhamon, Al Quataibi, Al Kuraimi</div>
+                </div>
+                <button onclick="alert('Export your data as JSON backup')">💾 Export Backup</button>
+                <button onclick="alert('Import data from backup')">📤 Import Backup</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="nav-btn active" onclick="switchNav(0, this)">
+                <div class="nav-icon">📊</div>
+                <div>Dashboard</div>
+            </button>
+            <button class="nav-btn" onclick="switchNav(1, this)">
+                <div class="nav-icon">📋</div>
+                <div>Procs</div>
+            </button>
+            <button class="nav-btn" onclick="switchNav(2, this)">
+                <div class="nav-icon">👥</div>
+                <div>Contacts</div>
+            </button>
+            <button class="nav-btn" onclick="switchNav(3, this)">
+                <div class="nav-icon">💰</div>
+                <div>Finance</div>
+            </button>
+            <button class="nav-btn" onclick="switchNav(4, this)">
+                <div class="nav-icon">⚙️</div>
+                <div>Settings</div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const sections = ['dashboard', 'procurements', 'customers', 'finance', 'settings'];
+        
+        function switchNav(index, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sections[index]).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('time').textContent = now.toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit'});
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
