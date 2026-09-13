@@ -1,9 +1,15 @@
 # Netlify Configuration for EnvironmSafe App
 
-## Redirects configuration
-/*    /index.html   200
+# SPA fallback. Netlify serves an existing file first, so manifest.json,
+# sw.js and other real assets are unaffected; only unmatched paths land on
+# index.html. This must be a [[redirects]] block — a bare "/* /index.html 200"
+# line is not valid TOML and fails the build.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 
-## Headers for PWA support
+# Headers for PWA support
 [[headers]]
   for = "/"
   [headers.values]
